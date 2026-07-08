@@ -1,0 +1,376 @@
+import { getAvailability } from "./api.js";
+import Modal from "./Modal.js";
+import Toolbar from "./Toolbar.js";
+import { getWeekNames, getMonthName } from "./Helpers.js";
+
+export default class Calendar {
+  constructor(container) {
+    this.container = container;
+
+    this.date = new Date();
+
+    this.resource = window.OPEN_RESOURCE || "particular";
+
+    this.availability = null;
+
+    this.cache = {};
+
+    this.modal = new Modal(container);
+
+    this.toolbar = new Toolbar(this);
+
+    this.load();
+  }
+
+  get monthTitle() {
+    return getMonthName(this.date, "es");
+  }
+
+  open(resource) {
+    this.resource = resource;
+
+    this.date = new Date();
+
+    this.load();
+  }
+
+  render() {
+    console.log("RENDER");
+    this.modal.render(`
+
+        ${this.toolbar.render()}
+
+        <div class="os-content">
+
+            <div class="os-calendar">
+
+                ${this.renderWeek()}
+
+                ${this.renderDays()}
+
+            </div>
+
+            <div class="os-panel">
+
+              <div class="os-panel-title">
+                  Seleccioná día a consultar
+              </div>
+
+              <div class="os-panel-message" style="color:#64748B;line-height:1.7;">
+                  
+              </div>
+
+          </div>
+
+        </div>
+
+    `);
+
+    this.eventsToolbar();
+
+    this.events();
+  }
+
+  renderWeek() {
+    return `
+
+      <div class="os-week">
+
+        ${getWeekNames()
+          .map((day) => `<div>${day}</div>`)
+          .join("")}
+
+      </div>
+
+    `;
+  }
+
+  renderPanel() {
+    return `
+
+      <div class="os-panel">
+
+        Seleccione un día
+
+      </div>
+
+    `;
+  }
+
+  eventsToolbar() {
+    const prev = this.container.querySelector(".os-prev");
+    const next = this.container.querySelector(".os-next");
+    const today = this.container.querySelector(".os-today");
+
+    if (prev) {
+      prev.onclick = () => {
+        this.date.setMonth(this.date.getMonth() - 1);
+        this.load();
+      };
+    }
+
+    if (next) {
+      next.onclick = () => {
+        this.date.setMonth(this.date.getMonth() + 1);
+        this.load();
+      };
+    }
+
+    if (today) {
+      today.onclick = () => {
+        this.date = new Date();
+        this.load();
+      };
+    }
+  }
+
+  renderDays() {
+    if (!this.availability || !this.availability.days) {
+      return `
+        <div class="os-loading">
+          Cargando calendario...
+        </div>
+      `;
+    }
+
+    const year = this.date.getFullYear();
+    const month = this.date.getMonth();
+
+    const first = new Date(year, month, 1);
+
+    // Convierte Domingo=0 a Lunes=0
+    let start = first.getDay() - 1;
+
+    if (start < 0) start = 6;
+
+    let html = `<div class="os-grid">`;
+
+    // Espacios del mes anterior
+    for (let i = 0; i < start; i++) {
+      html += `<div class="os-day other"></div>`;
+    }
+
+    // Días del mes
+    this.availability.days.forEach((day) => {
+      html += this.dayCard(day);
+    });
+
+    // Completar grilla hasta 42 celdas
+    let total = start + this.availability.days.length;
+
+    while (total < 42) {
+      html += `<div class="os-day other"></div>`;
+      total++;
+    }
+
+    html += `</div>`;
+
+    return html;
+  }
+
+  dayCard(day) {
+    const number = Number(day.date.split("-")[2]);
+
+    let state = "off";
+
+    if (day.working) {
+      const total = day.slots.length;
+
+      const busy = day.slots.filter((s) => s.status === "busy").length;
+
+      if (busy === 0) {
+        state = "available";
+      } else if (busy === total) {
+        state = "busy";
+      } else {
+        state = "partial";
+      }
+    }
+
+    return `
+
+    <div
+      class="os-day"
+      data-date="${day.date}"
+    >
+
+      <div class="os-day-circle ${state}">
+
+        ${number}
+
+      </div>
+
+    </div>
+
+  `;
+  }
+
+  async load() {
+    console.log("LOAD", this.resource, this.date);
+    const key = this.getCacheKey();
+
+    if (this.cache[key]) {
+      this.availability = this.cache[key];
+
+      this.render();
+
+      this.preload();
+
+      return;
+    }
+
+    this.modal.render(`
+
+<div class="os-loading">
+
+    <div class="os-spinner"></div>
+
+    <div class="os-loading-title">
+
+        Consultando agenda
+
+    </div>
+
+    <div class="os-loading-subtitle">
+
+        Obteniendo disponibilidad...
+
+    </div>
+
+</div>
+
+`);
+
+    this.availability = await getAvailability(
+      this.resource,
+
+      this.date.getFullYear(),
+
+      this.date.getMonth() + 1,
+    );
+
+    this.cache[key] = this.availability;
+
+    this.render();
+
+    this.preload();
+  }
+
+  async preload() {
+    const months = [-1, 1];
+
+    for (const offset of months) {
+      const d = new Date(this.date);
+
+      d.setMonth(d.getMonth() + offset);
+
+      const key = `${this.resource}-${d.getFullYear()}-${d.getMonth() + 1}`;
+
+      if (this.cache[key]) continue;
+
+      try {
+        this.cache[key] = await getAvailability(
+          this.resource,
+
+          d.getFullYear(),
+
+          d.getMonth() + 1,
+        );
+      } catch (e) {
+        console.log("Preload", e);
+      }
+    }
+  }
+
+  getCacheKey() {
+    return `${this.resource}-${this.date.getFullYear()}-${this.date.getMonth() + 1}`;
+  }
+
+  events() {
+    this.container.querySelectorAll(".os-day").forEach((card) => {
+      card.onclick = () => {
+        const date = card.dataset.date;
+
+        if (!date) return;
+
+        this.container
+          .querySelectorAll(".os-day")
+          .forEach((d) => d.classList.remove("selected"));
+
+        card.classList.add("selected");
+
+        const day = this.availability.days.find((d) => d.date === date);
+
+        if (!day) return;
+
+        let html = `
+
+                <div class="os-panel-title">
+
+                    ${(() => {
+                      const [year, month, dayNumber] = day.date.split("-");
+
+                      return new Date(
+                        year,
+                        month - 1,
+                        dayNumber,
+                      ).toLocaleDateString("es-AR", {
+                        weekday: "long",
+                        day: "numeric",
+                        month: "long",
+                      });
+                    })()}
+
+                </div>
+
+            `;
+
+        if (!day.working) {
+          html += `
+
+                    <div class="os-slot blocked">
+
+                        <div class="os-slot-time">
+
+                            Sin actividad
+
+                        </div>
+
+                        <div class="os-slot-status">
+
+                            Día no laborable
+
+                        </div>
+
+                    </div>
+
+                `;
+        } else {
+          day.slots.forEach((slot) => {
+            let text = "Disponible";
+
+            if (slot.status === "busy") text = "Reservado";
+
+            if (slot.status === "maintenance") text = "Mantenimiento";
+
+            html += `
+
+                        <div class="os-slot ${slot.status}">
+
+                            <div class="os-slot-status">
+
+                                ${slot.time} - ${text}
+
+                            </div>
+
+                        </div>
+
+                    `;
+          });
+        }
+
+        this.container.querySelector(".os-panel").innerHTML = html;
+      };
+    });
+  }
+}

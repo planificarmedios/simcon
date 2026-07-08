@@ -1,0 +1,734 @@
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SIMCON — Simulador de Conducción</title>
+    <meta
+      name="description"
+      content="SIMCON ofrece simulación de conducción para personas con ansiedad al volante y para flotas corporativas. Tecnología, evaluación psicológica y entrenamiento especializado."
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="src/css/engine.css" />
+    <style>
+      @media (max-width: 768px) {
+        .navbar__links.mobile-open {
+          display: flex;
+          flex-direction: column;
+          gap: 0;
+          position: fixed;
+          top: 68px;
+          left: 0;
+          right: 0;
+          background: rgba(255, 255, 255, 0.98);
+          border-bottom: 1px solid #e0eaf3;
+          padding: 0.5rem 0;
+          z-index: 998;
+        }
+        .navbar__links.mobile-open li a {
+          display: block;
+          padding: 0.9rem 1.5rem;
+          border-bottom: 1px solid #f0f4f8;
+          font-size: 1rem;
+        }
+        .navbar__cta.mobile-open {
+          display: block;
+          margin: 0.5rem 1.5rem 1rem;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ══ NAVBAR ══════════════════════════════════════════════ -->
+    <nav class="navbar" role="navigation" aria-label="Menú principal">
+      <div class="container navbar__inner">
+        <a href="#inicio" class="navbar__logo" aria-label="SIMCON inicio">
+          <img
+            src="assets/simcon-logo.svg"
+            alt="SIMCON"
+            class="navbar__logo-img"
+          />
+        </a>
+
+        <ul class="navbar__links">
+          <li><a href="#problema">¿Por qué SIMCON?</a></li>
+          <li><a href="#como-funciona">Cómo funciona</a></li>
+          <li><a href="#para-quien">Para quién</a></li>
+          <li><a href="#equipo">Equipo</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+
+        <a href="#turnos" class="navbar__cta">Reservar turno</a>
+
+        <button class="hamburger" aria-label="Abrir menú" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ══ HERO ════════════════════════════════════════════════ -->
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="hero__content">
+          <h1>Manejá <span>con confianza</span>.<br />Desde el primer día.</h1>
+          <p class="hero__sub">
+            Brindamos soluciones de simulación de conducción para personas,
+            empresas e instituciones, combinando tecnología, evaluación
+            psicológica y entrenamiento especializado para mejorar la seguridad
+            y la confianza al volante.
+          </p>
+          <div class="hero__buttons">
+            <a href="#turnos" class="btn btn--primary">Reservar turno →</a>
+            <a href="#como-funciona" class="btn btn--outline">Cómo funciona</a>
+          </div>
+          <div class="hero__stats">
+            <div>
+              <span class="hero__stat-num">+500</span>
+              <span class="hero__stat-label">pacientes atendidos</span>
+            </div>
+            <div>
+              <span class="hero__stat-num">95%</span>
+              <span class="hero__stat-label">mejoran su confianza</span>
+            </div>
+            <div>
+              <span class="hero__stat-num">100%</span>
+              <span class="hero__stat-label">modalidad virtual</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ PROBLEMA ════════════════════════════════════════════ -->
+    <section class="section section--bg-light" id="problema">
+      <div class="container">
+        <div class="section-header section-header--center anim">
+          <h2>¿Te identificás con alguna de estas situaciones?</h2>
+          <p>
+            La ansiedad al volante es más común de lo que parece. El simulador
+            ofrece un entorno seguro para superarla.
+          </p>
+        </div>
+        <div class="problem-cards">
+          <div class="problem-card anim">
+            <div class="problem-card__icon" style="background: #e6f2f4">🧠</div>
+            <h3>Ansiedad al volante</h3>
+            <p>
+              La ansiedad al conducir puede provocar síntomas físicos y
+              emocionales que dificultan o impiden manejar con tranquilidad.
+              Podemos ayudarte a recuperar la confianza.
+            </p>
+          </div>
+          <div class="problem-card anim">
+            <div class="problem-card__icon" style="background: #edf3ef">🚗</div>
+            <h3>Volver a manejar cuesta más de lo que imaginabas</h3>
+            <p>
+              Después de mucho tiempo sin conducir, es normal temor. Podés
+              entrenarte en un entorno seguro antes de volver a la calle.
+            </p>
+          </div>
+          <div class="problem-card anim">
+            <div class="problem-card__icon" style="background: #fff3e8">🏢</div>
+            <h3>Conductores más seguros y confiados</h3>
+            <p>
+              Fortalecé las habilidades y la confianza de tus conductores con
+              entrenamiento en simulador, sin exponer personas, vehículos ni
+              operaciones a riesgos.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ CÓMO FUNCIONA ═══════════════════════════════════════ -->
+    <section class="section" id="como-funciona">
+      <div class="container">
+        <div class="section-header section-header--center anim">
+          <h2>El camino hacia una conducción segura</h2>
+          <p>
+            Un recorrido progresivo, acompañado por especialistas, desde la
+            primera evaluación hasta la conducción autónoma y confiada.
+          </p>
+        </div>
+        <div class="steps-timeline anim">
+          <div class="step-item">
+            <div class="step-circle">1</div>
+            <div class="step-title">Evaluación inicial</div>
+            <p class="step-desc">
+              Entrevista psicológica para identificar el origen de la ansiedad y
+              definir un plan personalizado.
+            </p>
+          </div>
+          <div class="step-item">
+            <div class="step-circle">2</div>
+            <div class="step-title">Sesiones de simulación</div>
+            <p class="step-desc">
+              Practicás en el simulador con escenarios graduales: parking,
+              ciudad, autopista y situaciones de emergencia.
+            </p>
+          </div>
+          <div class="step-item">
+            <div class="step-circle">3</div>
+            <div class="step-title">Seguimiento psicológico</div>
+            <p class="step-desc">
+              Cada sesión incluye técnicas de manejo de ansiedad y
+              retroalimentación directa del especialista.
+            </p>
+          </div>
+          <div class="step-item">
+            <div class="step-circle">4</div>
+            <div class="step-title">Alta y autonomía</div>
+            <p class="step-desc">
+              Al alcanzar los objetivos, recibís un informe de alta y podés
+              manejar con confianza real.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ PILARES ══════════════════════════════════════════════ -->
+    <section class="section section--bg-light">
+      <div class="container">
+        <div class="section-header section-header--center anim">
+          <h2>Por qué elegir SIMCON</h2>
+        </div>
+        <div class="pillars anim">
+          <div class="pillar">
+            <div class="pillar__icon-wrap">🧠</div>
+            <div class="pillar__body">
+              <div class="pillar__title">Enfoque psicológico</div>
+              <p class="pillar__desc">
+                Cada intervención es diseñada por psicólogos especializados. No
+                solo entrenamos el manejo, trabajamos el origen de la ansiedad.
+              </p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar__icon-wrap">🛡️</div>
+            <div class="pillar__body">
+              <div class="pillar__title">Entorno seguro y controlado</div>
+              <p class="pillar__desc">
+                El simulador recrea situaciones de riesgo sin poner en peligro
+                al conductor. Ideal para personas con trauma o bloqueo severo.
+              </p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar__icon-wrap">📊</div>
+            <div class="pillar__body">
+              <div class="pillar__title">Resultados medibles</div>
+              <p class="pillar__desc">
+                Evaluamos el progreso en cada sesión con métricas objetivas:
+                tiempo de reacción, manejo del estrés y desempeño general.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ PARA QUIÉN ════════════════════════════════════════════ -->
+    <section class="section" id="para-quien">
+      <div class="container">
+        <div class="section-header anim">
+          <h2>¿Para quién es SIMCON?</h2>
+        </div>
+        <div style="margin-top: 1.8rem">
+          <div class="segment-tabs" style="margin-bottom: 2.5rem">
+            <button class="segment-tab active" data-target="panel-particulares">
+              🚗 Particulares
+            </button>
+            <button class="segment-tab" data-target="panel-empresas">
+              🏢 Empresas y flotas
+            </button>
+          </div>
+
+          <div class="segment-panel active" id="panel-particulares">
+            <div>
+              <h3 style="color: #1a5276; margin-bottom: 0.5rem">
+                Personas con ansiedad al volante
+              </h3>
+              <p>
+                Si el solo hecho de pensar en manejar te genera angustia, SIMCON
+                te ofrece un camino seguro y progresivo hacia la autonomía.
+              </p>
+              <ul class="check-list">
+                <li>Evaluación psicológica inicial sin costo</li>
+                <li>Plan personalizado según tu nivel de ansiedad</li>
+                <li>Sesiones individuales con psicólogo presente</li>
+                <li>Escenarios graduales: de lo simple a lo complejo</li>
+                <li>Certificado de finalización del programa</li>
+                <li>Seguimiento post-alta opcional</li>
+              </ul>
+            </div>
+            <div class="segment-visual">
+              <div class="segment-visual__icon">🧑‍💻</div>
+              <div
+                style="font-weight: 700; color: #1a5276; margin-bottom: 0.4rem"
+              >
+                Sesión individual
+              </div>
+              <p style="font-size: 0.88rem">
+                60 minutos · Con acompañamiento psicológico · Virtual o
+                presencial
+              </p>
+              <div class="segment-visual__label" style="margin-top: 1.5rem">
+                Consultá disponibilidad
+              </div>
+              <a
+                href="#turnos"
+                class="btn btn--primary"
+                style="margin-top: 1rem; display: inline-flex"
+                >Reservar mi turno →</a
+              >
+            </div>
+          </div>
+
+          <div class="segment-panel" id="panel-empresas">
+            <div>
+              <h3 style="color: #1a5276; margin-bottom: 0.5rem">
+                Flotas corporativas e instituciones
+              </h3>
+              <p>
+                Reducí siniestros, mejorá el desempeño de tus conductores y
+                cumplí con protocolos de seguridad vial sin interrumpir la
+                operación.
+              </p>
+              <ul class="check-list">
+                <li>Diagnóstico inicial de la flota</li>
+                <li>Programa de entrenamiento grupal o individual</li>
+                <li>Evaluación psicológica de conductores</li>
+                <li>Informes individuales y grupales</li>
+                <li>Coordinación con RRHH y seguridad vial</li>
+                <li>Modalidad in-company o en nuestras instalaciones</li>
+              </ul>
+            </div>
+            <div class="segment-visual">
+              <div class="segment-visual__icon">🚛</div>
+              <div
+                style="font-weight: 700; color: #1a5276; margin-bottom: 0.4rem"
+              >
+                Programa corporativo
+              </div>
+              <p style="font-size: 0.88rem">
+                Diseñado a medida · Para 1 a 500 conductores · Con seguimiento
+                continuo
+              </p>
+              <div class="segment-visual__label" style="margin-top: 1.5rem">
+                Solicitá una propuesta
+              </div>
+              <a
+                href="#contacto"
+                class="btn btn--primary"
+                style="margin-top: 1rem; display: inline-flex"
+                >Contactar →</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ TESTIMONIOS ══════════════════════════════════════════ -->
+    <section class="section section--bg-light">
+      <div class="container">
+        <div class="section-header section-header--center anim">
+          <h2>Recuperar la confianza al volante</h2>
+        </div>
+        <div class="grid-3" style="margin-top: 3rem">
+          <div class="testimonial anim">
+            <div class="stars">★★★★★</div>
+            <p class="testimonial__text">
+              "Hace 8 años que no manejaba por el miedo. Después de 6 sesiones
+              con SIMCON volví a conducir sola. Algo que creía imposible."
+            </p>
+            <div class="testimonial__author">Valeria M.</div>
+            <div class="testimonial__role">Particular · Buenos Aires</div>
+          </div>
+          <div class="testimonial anim">
+            <div class="stars">★★★★★</div>
+            <p class="testimonial__text">
+              "Implementamos SIMCON para 40 conductores de nuestra flota.
+              Bajamos el índice de siniestralidad un 30% en el primer semestre."
+            </p>
+            <div class="testimonial__author">Rodrigo P.</div>
+            <div class="testimonial__role">
+              Jefe de logística · Empresa distribuidora
+            </div>
+          </div>
+          <div class="testimonial anim">
+            <div class="stars">★★★★★</div>
+            <p class="testimonial__text">
+              "Lo que más me ayudó fue la combinación de psicología y práctica
+              real. No es solo manejar un simulador, hay un proceso detrás."
+            </p>
+            <div class="testimonial__author">Sebastián R.</div>
+            <div class="testimonial__role">Particular · Rosario</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ EQUIPO ═══════════════════════════════════════════════ -->
+    <section class="section" id="equipo">
+      <div class="container">
+        <div class="section-header section-header--center anim">
+          <h2>Profesionales que te acompañan</h2>
+          <p>
+            SIMCON es desarrollado por Psicomedios, institución con más de 30
+            años de trayectoria en salud mental y organizaciones.
+          </p>
+        </div>
+        <div class="grid-3" style="margin-top: 3rem">
+          <div class="team-card anim">
+            <div class="team-card__avatar">HA</div>
+            <div class="team-card__name">Mg. Hugo Amengual</div>
+            <div class="team-card__role">
+              Director · Psicólogo clínico y organizacional
+            </div>
+          </div>
+          <div class="team-card anim">
+            <div class="team-card__avatar">🧠</div>
+            <div class="team-card__name">Equipo de psicólogos</div>
+            <div class="team-card__role">
+              Especialistas en ansiedad y trauma
+            </div>
+          </div>
+          <div class="team-card anim">
+            <div class="team-card__avatar">⚙️</div>
+            <div class="team-card__name">Soporte técnico</div>
+            <div class="team-card__role">
+              Operación y mantenimiento del simulador
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark" id="turnos">
+      <div class="container">
+        <div class="booking-layout">
+          <div class="booking-info anim visible">
+            <h2>Elegí tu turno en el simulador</h2>
+            <br />
+            <p>
+              Seleccioná el día y horario que mejor te quede. Te confirmamos la
+              reserva por WhatsApp en menos de 24 hs hábiles.
+            </p>
+          </div>
+
+          <div class="anim visible">
+            <!-- Panel lateral de horarios + formulario -->
+            <div class="booking-perks">
+              <div class="booking-perk">
+                Primera sesión de evaluación sin costo
+              </div>
+              <div class="booking-perk">
+                Cancelación con 48 hs de anticipación
+              </div>
+              <div class="booking-perk">
+                Atención personalizada con psicólogo
+              </div>
+              <div class="booking-perk">
+                Turnos de lunes a viernes, mañana y tarde
+              </div>
+            </div>
+
+            <div
+              style="
+                display: flex;
+                gap: 12px;
+                flex-wrap: wrap;
+                justify-content: center;
+                margin: 20px 0;
+              "
+            >
+              <button
+                id="btnParticulares"
+                style="
+                  padding: 14px 24px;
+                  background: #ff7300;
+                  color: #fff;
+                  border: none;
+                  border-radius: 10px;
+                  font-size: 16px;
+                  font-weight: 600;
+                  cursor: pointer;
+                  transition: all 0.3s ease;
+                  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.25);
+                "
+                onmouseover="
+                  this.style.transform = 'translateY(-2px)';
+                  this.style.boxShadow = '0 8px 18px rgba(13,110,253,.35)';
+                "
+                onmouseout="
+                  this.style.transform = 'translateY(0)';
+                  this.style.boxShadow = '0 4px 12px rgba(13,110,253,.25)';
+                "
+              >
+                Ver disponibilidad
+              </button>
+
+              <!-- <button
+                  id="btnFlota"
+                  style="
+                    padding: 14px 24px;
+                    background: #198754;
+                    color: #fff;
+                    border: none;
+                    border-radius: 10px;
+                    font-size: 16px;
+                    font-weight: 600;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                    box-shadow: 0 4px 12px rgba(25, 135, 84, 0.25);
+                  "
+                  onmouseover="
+                    this.style.transform = 'translateY(-2px)';
+                    this.style.boxShadow = '0 8px 18px rgba(25,135,84,.35)';
+                  "
+                  onmouseout="
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = '0 4px 12px rgba(25,135,84,.25)';
+                  "
+                >
+                  Ver turnos Flota
+                </button> -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ FAQ ═══════════════════════════════════════════════════ -->
+    <section class="section" id="faq">
+      <div class="container" style="max-width: 720px">
+        <div class="section-header section-header--center anim">
+          <h2>Todo lo que necesitás saber</h2>
+        </div>
+        <div style="margin-top: 2.5rem">
+          <div class="faq-item anim">
+            <button class="faq-question">
+              ¿Necesito tener experiencia manejando para usar el simulador?
+              <span class="arrow">+</span>
+            </button>
+            <div class="faq-answer">
+              No. El simulador está diseñado para adaptarse a cualquier nivel,
+              desde personas que nunca manejaron hasta conductores
+              experimentados que quieren mejorar.
+            </div>
+          </div>
+          <div class="faq-item anim">
+            <button class="faq-question">
+              ¿Cuántas sesiones necesito?
+              <span class="arrow">+</span>
+            </button>
+            <div class="faq-answer">
+              Depende de cada caso. El programa estándar es de 6 a 10 sesiones.
+              Luego de la evaluación inicial, el psicólogo te indica un plan
+              personalizado.
+            </div>
+          </div>
+          <div class="faq-item anim">
+            <button class="faq-question">
+              ¿Las sesiones son individuales o grupales?
+              <span class="arrow">+</span>
+            </button>
+            <div class="faq-answer">
+              Las sesiones para particulares son siempre individuales. Para
+              empresas ofrecemos modalidad individual o grupal según el programa
+              acordado.
+            </div>
+          </div>
+          <div class="faq-item anim">
+            <button class="faq-question">
+              ¿Tienen cobertura de obras sociales o prepaga?
+              <span class="arrow">+</span>
+            </button>
+            <div class="faq-answer">
+              Actualmente trabajamos de forma privada. Podemos emitir
+              comprobante para reintegro. Consultanos según tu cobertura.
+            </div>
+          </div>
+          <div class="faq-item anim">
+            <button class="faq-question">
+              ¿Cómo funciona para empresas y flotas?
+              <span class="arrow">+</span>
+            </button>
+            <div class="faq-answer">
+              Diseñamos un programa a medida según el tamaño de la flota y las
+              necesidades específicas. Podemos operar en nuestras instalaciones
+              o ir a la empresa. Contactanos para una propuesta.
+            </div>
+          </div>
+          <div class="faq-item anim">
+            <button class="faq-question">
+              ¿Cómo se organiza el programa si vivo fuera de Bahía Blanca?
+              <span class="arrow">+</span>
+            </button>
+            <div class="faq-answer">
+              Sí. Para quienes viajan desde otras ciudades diseñamos planes
+              intensivos a medida, con sesiones más prolongadas o varias
+              sesiones por día, para que puedas aprovechar al máximo cada
+              visita. El número de jornadas necesarias depende de tu punto de
+              partida y tus objetivos, y lo definimos juntos en la evaluación
+              inicial. Muchos pacientes completan el programa en dos o tres
+              viajes. Consultanos y armamos un cronograma adaptado a tu
+              disponibilidad.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ CONTACTO ══════════════════════════════════════════════ -->
+    <section class="section section--dark" id="contacto">
+      <div class="container">
+        <div class="section-header section-header--center anim">
+          <h2>¿Tenés alguna consulta?</h2>
+          <p>Escribinos o llamanos. Respondemos en menos de 24 hs hábiles.</p>
+        </div>
+        <div class="contact-items anim">
+          <div class="contact-item">
+            <div class="contact-item__icon">📱</div>
+            <div>
+              <strong>WhatsApp</strong>
+              <span
+                ><a
+                  href="https://wa.me/5491100000000"
+                  style="color: rgba(255, 255, 255, 0.75)"
+                  target="_blank"
+                  rel="noopener"
+                  >+54 9 11 0000-0000</a
+                ></span
+              >
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item__icon">✉️</div>
+            <div>
+              <strong>Email</strong>
+              <span
+                ><a
+                  href="mailto:info@simcon.com.ar"
+                  style="color: rgba(255, 255, 255, 0.75)"
+                  >info@simcon.com.ar</a
+                ></span
+              >
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item__icon">📍</div>
+            <div>
+              <strong>Ubicación</strong>
+              <span
+                >Buenos Aires, Argentina<br />Sesiones también virtuales</span
+              >
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item__icon">🕐</div>
+            <div>
+              <strong>Horario de atención</strong>
+              <span>Lunes a viernes, 9:00 a 18:00 hs</span>
+            </div>
+          </div>
+        </div>
+        <div style="text-align: center; margin-top: 3rem" class="anim">
+          <p
+            style="
+              margin-bottom: 1rem;
+              color: rgba(255, 255, 255, 0.7);
+              font-size: 0.95rem;
+            "
+          >
+            ¿Querés saber más sobre Psicomedios?
+          </p>
+          <a
+            href="https://psicomedios.com.ar"
+            target="_blank"
+            rel="noopener"
+            class="btn btn--outline"
+            >Visitar Psicomedios →</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <div id="osModal" class="os-modal-wrapper">
+      <div class="os-modal-window">
+        <button id="osClose">✕</button>
+
+        <iframe id="osFrame" src="" frameborder="0"> </iframe>
+      </div>
+    </div>
+
+    <!-- ══ FOOTER ════════════════════════════════════════════════ -->
+    <footer>
+      <img
+        src="assets/simcon-logo-blanco.svg"
+        alt="SIMCON"
+        style="height: 40px; margin: 0 auto 1rem; opacity: 0.85"
+      />
+      <p>Simulación de conducción para personas, empresas e instituciones</p>
+      <p style="margin-top: 0.5rem">
+        Desarrollado por
+        <a
+          href="https://psicomedios.com.ar"
+          target="_blank"
+          rel="noopener"
+          style="color: rgba(255, 255, 255, 0.7)"
+          >Psicomedios</a
+        >
+        · Mg. Hugo Amengual
+      </p>
+      <p style="margin-top: 0.4rem">
+        © 2025 SIMCON. Todos los derechos reservados.
+      </p>
+    </footer>
+
+    <!-- ══ WHATSAPP FLOTANTE ═════════════════════════════════════ -->
+    <a
+      class="wa-float"
+      href="https://wa.me/5491100000000"
+      target="_blank"
+      rel="noopener"
+      aria-label="Contactar por WhatsApp"
+    >
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"
+        ></path>
+      </svg>
+    </a>
+
+    <!-- ══ SCRIPTS ════════════════════════════════════════════════ -->
+
+    <script src="js/main.js"></script>
+    <!-- <script type="module" src="src/js/OpenSlots.js"></script> -->
+    <!-- <script src="js/calendar.js"></script> -->
+    <script>
+      const modal = document.getElementById("osModal");
+      const frame = document.getElementById("osFrame");
+
+      document.getElementById("btnParticulares").onclick = () => {
+        frame.src = "demo/index.php?resource=particular";
+
+        modal.classList.add("active");
+      };
+
+      /* document.getElementById("btnFlota").onclick = () => {
+        frame.src = "demo/index.php?resource=flota";
+
+        modal.classList.add("active");
+      }; */
+
+      document.getElementById("osClose").onclick = () => {
+        modal.classList.remove("active");
+
+        frame.src = "";
+      };
+    </script>
+  </body>
+</html>
