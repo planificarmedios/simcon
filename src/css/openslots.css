@@ -55,10 +55,8 @@ BACKDROP
 
   align-items: center;
 
-  background: transparent;
-
+  background: rgba(30, 30, 30, 0.35);
   backdrop-filter: blur(8px);
-
   z-index: 999999;
 
   border-radius: 0px !important;
@@ -250,7 +248,7 @@ CONTENT
   height: calc(100% - 170px); /* o el alto del toolbar */
   overflow: hidden;
   gap: 18px !important;
-
+  background-color: transparent;
   width: 100%;
   height: 100%;
 }

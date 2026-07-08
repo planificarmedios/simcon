@@ -288,6 +288,9 @@ export default class Calendar {
   async preload() {
     const promises = [];
 
+    const currentYear = this.date.getFullYear();
+    const currentMonth = this.date.getMonth() + 1;
+
     const resources = ["particular", "flota"];
 
     for (const resource of resources) {
@@ -295,6 +298,15 @@ export default class Calendar {
         const d = new Date();
 
         d.setMonth(d.getMonth() + offset);
+
+        // Ya se cargó con load(), no volver a pedirlo
+        if (
+          resource === this.resource &&
+          d.getFullYear() === currentYear &&
+          d.getMonth() + 1 === currentMonth
+        ) {
+          continue;
+        }
 
         const key = `${resource}-${d.getFullYear()}-${d.getMonth() + 1}`;
 
