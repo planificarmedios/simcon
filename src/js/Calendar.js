@@ -19,7 +19,39 @@ export default class Calendar {
 
     this.toolbar = new Toolbar(this);
 
-    this.load();
+    this.load().then(() => {
+      this.preload();
+    });
+  }
+
+  saveCache(key, data) {
+    this.cache[key] = data;
+
+    try {
+      sessionStorage.setItem("openslots_" + key, JSON.stringify(data));
+    } catch (e) {
+      console.warn("No se pudo guardar cache", e);
+    }
+  }
+
+  loadCache(key) {
+    if (this.cache[key]) {
+      return this.cache[key];
+    }
+
+    try {
+      const saved = sessionStorage.getItem("openslots_" + key);
+
+      if (!saved) return null;
+
+      const data = JSON.parse(saved);
+
+      this.cache[key] = data;
+
+      return data;
+    } catch (e) {
+      return null;
+    }
   }
 
   get monthTitle() {
@@ -98,9 +130,9 @@ export default class Calendar {
   }
 
   eventsToolbar() {
-    const prev = this.container.querySelector(".os-prev");
-    const next = this.container.querySelector(".os-next");
-    const today = this.container.querySelector(".os-today");
+    const prev = this.modal.container.querySelector("#os-prev");
+    const next = this.modal.container.querySelector("#os-next");
+    const today = this.modal.container.querySelector("#os-today");
 
     if (prev) {
       prev.onclick = () => {
@@ -206,15 +238,14 @@ export default class Calendar {
   }
 
   async load() {
-    console.log("LOAD", this.resource, this.date);
     const key = this.getCacheKey();
 
-    if (this.cache[key]) {
-      this.availability = this.cache[key];
+    const cached = this.loadCache(key);
+
+    if (cached) {
+      this.availability = cached;
 
       this.render();
-
-      this.preload();
 
       return;
     }
@@ -249,41 +280,71 @@ export default class Calendar {
       this.date.getMonth() + 1,
     );
 
-    this.cache[key] = this.availability;
+    this.saveCache(key, this.availability);
 
     this.render();
-
-    this.preload();
   }
 
   async preload() {
-    const months = [-1, 1];
+    const promises = [];
 
-    for (const offset of months) {
-      const d = new Date(this.date);
+    const resources = ["particular", "flota"];
 
-      d.setMonth(d.getMonth() + offset);
+    for (const resource of resources) {
+      for (const offset of [-1, 0, 1]) {
+        const d = new Date();
 
-      const key = `${this.resource}-${d.getFullYear()}-${d.getMonth() + 1}`;
+        d.setMonth(d.getMonth() + offset);
 
-      if (this.cache[key]) continue;
+        const key = `${resource}-${d.getFullYear()}-${d.getMonth() + 1}`;
 
-      try {
-        this.cache[key] = await getAvailability(
-          this.resource,
+        if (this.loadCache(key)) continue;
 
-          d.getFullYear(),
+        promises.push(
+          getAvailability(
+            resource,
 
-          d.getMonth() + 1,
+            d.getFullYear(),
+
+            d.getMonth() + 1,
+          ).then((data) => {
+            this.saveCache(key, data);
+          }),
         );
-      } catch (e) {
-        console.log("Preload", e);
       }
     }
+
+    await Promise.allSettled(promises);
   }
 
   getCacheKey() {
     return `${this.resource}-${this.date.getFullYear()}-${this.date.getMonth() + 1}`;
+  }
+
+  async warmup() {
+    const resources = ["particular", "flota"];
+
+    for (const resource of resources) {
+      for (const offset of [-1, 0, 1]) {
+        const d = new Date();
+
+        d.setMonth(d.getMonth() + offset);
+
+        const key = `${resource}-${d.getFullYear()}-${d.getMonth() + 1}`;
+
+        if (this.cache[key]) continue;
+
+        try {
+          this.cache[key] = await getAvailability(
+            resource,
+            d.getFullYear(),
+            d.getMonth() + 1,
+          );
+        } catch (e) {
+          console.log(e);
+        }
+      }
+    }
   }
 
   events() {
