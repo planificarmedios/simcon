@@ -2,6 +2,7 @@ import { getAvailability } from "./api.js";
 import Modal from "./Modal.js";
 import Toolbar from "./Toolbar.js";
 import { getWeekNames, getMonthName } from "./Helpers.js";
+import { loadCache, saveCache } from "./Cache.js";
 
 export default class Calendar {
   constructor(container) {
@@ -67,7 +68,7 @@ export default class Calendar {
   }
 
   render() {
-    console.log("RENDER");
+    console.time("RENDER");
     this.modal.render(`
 
         ${this.toolbar.render()}
@@ -101,6 +102,8 @@ export default class Calendar {
     this.eventsToolbar();
 
     this.events();
+
+    console.timeEnd("RENDER");
   }
 
   renderWeek() {
@@ -238,14 +241,19 @@ export default class Calendar {
   }
 
   async load() {
+    console.time("LOAD");
+
     const key = this.getCacheKey();
 
     const cached = this.loadCache(key);
+    console.log("CACHE", key, cached ? "HIT" : "MISS");
 
     if (cached) {
       this.availability = cached;
 
       this.render();
+
+      console.timeEnd("LOAD");
 
       return;
     }
@@ -283,6 +291,8 @@ export default class Calendar {
     this.saveCache(key, this.availability);
 
     this.render();
+
+    console.timeEnd("LOAD");
   }
 
   async preload() {
@@ -357,6 +367,7 @@ export default class Calendar {
         }
       }
     }
+    console.timeEnd("LOAD");
   }
 
   events() {

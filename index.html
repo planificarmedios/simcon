@@ -471,6 +471,15 @@
                 Ver disponibilidad
               </button>
 
+              <!--              <iframe
+                src="https://calendar.google.com/calendar/embed?height=600&wkst=1&ctz=America%2FArgentina%2FBuenos_Aires&showPrint=0&src=cmVzcHNpY29sYXRpbmFAZ21haWwuY29t&src=OGVmNGYwMmM1NDA4ZDFjMjEzYzQ3MWNkNDQ0ZDg5Njg5MmI2ZWVhYTMzMGY2NjI1ZjQ1ZjAzYTA4Nzk4MDRhNUBncm91cC5jYWxlbmRhci5nb29nbGUuY29t&color=%23039be5&color=%237986cb"
+                style="border: solid 1px #777"
+                width="800"
+                height="600"
+                frameborder="0"
+                scrolling="no"
+              ></iframe>
+ -->
               <!-- <button
                   id="btnFlota"
                   style="
@@ -730,6 +739,13 @@
 
         frame.src = "";
       };
+    </script>
+    <script type="module">
+      import { warmup } from "./src/js/Warmup.js";
+
+      window.addEventListener("DOMContentLoaded", () => {
+        warmup();
+      });
     </script>
   </body>
 </html>
