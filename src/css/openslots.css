@@ -440,3 +440,25 @@ RESPONSIVE
     max-height: 260px;
   }
 }
+
+.os-day-circle.holiday {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 2px solid #fca5a5;
+}
+
+.os-day-circle.exception {
+  background: #fef3c7;
+  color: #92400e;
+  border: 2px solid #fcd34d;
+}
+
+.os-slot.holiday {
+  background: #fef2f2;
+  border-left: 4px solid #ef4444;
+}
+
+.os-slot.exception {
+  background: #fffbeb;
+  border-left: 4px solid #f59e0b;
+}

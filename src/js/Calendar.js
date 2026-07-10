@@ -203,43 +203,6 @@ export default class Calendar {
     return html;
   }
 
-  dayCard(day) {
-    const number = Number(day.date.split("-")[2]);
-
-    let state = "off";
-
-    if (day.working) {
-      const total = day.slots.length;
-
-      const busy = day.slots.filter((s) => s.status === "busy").length;
-
-      if (busy === 0) {
-        state = "available";
-      } else if (busy === total) {
-        state = "busy";
-      } else {
-        state = "partial";
-      }
-    }
-
-    return `
-
-    <div
-      class="os-day"
-      data-date="${day.date}"
-    >
-
-      <div class="os-day-circle ${state}">
-
-        ${number}
-
-      </div>
-
-    </div>
-
-  `;
-  }
-
   async load() {
     console.time("LOAD");
 
@@ -370,6 +333,49 @@ export default class Calendar {
     console.timeEnd("LOAD");
   }
 
+  dayCard(day) {
+    const number = Number(day.date.split("-")[2]);
+
+    let state;
+
+    if (day.type === "holiday") {
+      state = "holiday";
+    } else if (day.type === "exception") {
+      state = day.working ? "exception" : "off";
+    } else if (!day.working) {
+      state = "off";
+    } else {
+      const total = day.slots.length;
+
+      const busy = day.slots.filter((s) => s.status === "busy").length;
+
+      if (busy === 0) {
+        state = "available";
+      } else if (busy === total) {
+        state = "busy";
+      } else {
+        state = "partial";
+      }
+    }
+
+    return `
+
+    <div
+      class="os-day"
+      data-date="${day.date}"
+    >
+
+      <div class="os-day-circle ${state}">
+
+        ${number}
+
+      </div>
+
+    </div>
+
+  `;
+  }
+
   events() {
     this.container.querySelectorAll(".os-day").forEach((card) => {
       card.onclick = () => {
@@ -389,69 +395,170 @@ export default class Calendar {
 
         let html = `
 
-                <div class="os-panel-title">
+        <div class="os-panel-title">
 
-                    ${(() => {
-                      const [year, month, dayNumber] = day.date.split("-");
+          ${(() => {
+            const [year, month, dayNumber] = day.date.split("-");
 
-                      return new Date(
-                        year,
-                        month - 1,
-                        dayNumber,
-                      ).toLocaleDateString("es-AR", {
-                        weekday: "long",
-                        day: "numeric",
-                        month: "long",
-                      });
-                    })()}
+            return new Date(year, month - 1, dayNumber).toLocaleDateString(
+              "es-AR",
+              {
+                weekday: "long",
+                day: "numeric",
+                month: "long",
+              },
+            );
+          })()}
 
-                </div>
+        </div>
 
-            `;
+      `;
+
+        // ===========================
+        // FERIADO
+        // ===========================
+
+        if (day.type === "holiday") {
+          html += `
+
+          <div class="os-slot holiday">
+
+            <div class="os-slot-time">
+
+              🇦🇷 ${day.label}
+
+            </div>
+
+            <div class="os-slot-status">
+
+              Feriado Nacional - Día no laborable
+
+            </div>
+
+          </div>
+
+        `;
+
+          this.container.querySelector(".os-panel").innerHTML = html;
+
+          return;
+        }
+
+        // ===========================
+        // EXCEPCIÓN CERRADA
+        // ===========================
+
+        if (day.type === "exception" && !day.working) {
+          html += `
+
+          <div class="os-slot blocked">
+
+            <div class="os-slot-time">
+
+              🔧 ${day.label}
+
+            </div>
+
+            <div class="os-slot-status">
+
+              Recurso no disponible
+
+            </div>
+
+          </div>
+
+        `;
+
+          this.container.querySelector(".os-panel").innerHTML = html;
+
+          return;
+        }
+
+        // ===========================
+        // DÍA NO LABORABLE
+        // ===========================
 
         if (!day.working) {
           html += `
 
-                    <div class="os-slot blocked">
+          <div class="os-slot blocked">
 
-                        <div class="os-slot-time">
+            <div class="os-slot-time">
 
-                            Sin actividad
+              Sin actividad
 
-                        </div>
+            </div>
 
-                        <div class="os-slot-status">
+            <div class="os-slot-status">
 
-                            Día no laborable
+              Día no laborable
 
-                        </div>
+            </div>
 
-                    </div>
+          </div>
 
-                `;
-        } else {
-          day.slots.forEach((slot) => {
-            let text = "Disponible";
+        `;
 
-            if (slot.status === "busy") text = "Reservado";
+          this.container.querySelector(".os-panel").innerHTML = html;
 
-            if (slot.status === "maintenance") text = "Mantenimiento";
-
-            html += `
-
-                        <div class="os-slot ${slot.status}">
-
-                            <div class="os-slot-status">
-
-                                ${slot.time} - ${text}
-
-                            </div>
-
-                        </div>
-
-                    `;
-          });
+          return;
         }
+
+        // ===========================
+        // EXCEPCIÓN CON HORARIO ESPECIAL
+        // ===========================
+
+        if (day.type === "exception") {
+          html += `
+
+          <div class="os-slot exception">
+
+            <div class="os-slot-time">
+
+              🟠 ${day.label}
+
+            </div>
+
+            <div class="os-slot-status">
+
+              Horario especial
+
+            </div>
+
+          </div>
+
+        `;
+        }
+
+        // ===========================
+        // HORARIOS
+        // ===========================
+
+        day.slots.forEach((slot) => {
+          let text = "Disponible";
+
+          if (slot.status === "busy") {
+            text = "Reservado";
+          }
+
+          if (slot.status === "maintenance") {
+            text = "Mantenimiento";
+          }
+
+          html += `
+
+          <div class="os-slot ${slot.status}">
+
+            <div class="os-slot-status">
+
+              ${slot.time} - ${text}
+
+            </div>
+
+          </div>
+
+        `;
+        });
 
         this.container.querySelector(".os-panel").innerHTML = html;
       };
