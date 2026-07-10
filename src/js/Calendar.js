@@ -425,7 +425,7 @@ export default class Calendar {
 
             <div class="os-slot-time">
 
-              🇦🇷 ${day.label}
+              ${day.label}
 
             </div>
 

@@ -349,12 +349,20 @@ DETAILS
 
 .os-panel {
   background: #f8fafc;
+
   border-left: 1px solid #eef2f7;
+
   padding: 24px;
+
   overflow: auto;
+
   display: grid;
+
   grid-template-columns: repeat(2, 1fr);
+
   gap: 10px;
+
+  align-content: start;
 }
 
 .os-panel-title {
@@ -364,7 +372,7 @@ DETAILS
 
   color: var(--os-text);
 
-  margin-bottom: 24px;
+  margin-bottom: 6px;
 
   grid-column: 1 / -1;
 }
@@ -376,11 +384,11 @@ DETAILS
 
   padding: 16px 18px;
 
-  margin-bottom: 14px;
-
   border-left: 5px solid transparent;
 
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+
+  margin: 0;
 }
 
 .os-slot.available {
@@ -395,10 +403,6 @@ DETAILS
 
 .os-slot.maintenance {
   border-left-color: var(--os-warning);
-}
-
-.os-slot.blocked {
-  border-left-color: #94a3b8;
 }
 
 .os-slot-time {
@@ -454,11 +458,57 @@ RESPONSIVE
 }
 
 .os-slot.holiday {
+  grid-column: 1 / -1;
+
+  min-height: 120px;
+
+  padding: 22px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  gap: 8px;
+
   background: #fef2f2;
-  border-left: 4px solid #ef4444;
+
+  border-left: 5px solid #ef4444;
+}
+
+.os-slot.blocked {
+  border-left-color: #94a3b8;
+  grid-column: 1 / -1;
+
+  min-height: 120px;
+
+  padding: 22px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  gap: 8px;
+  background: #efefef;
 }
 
 .os-slot.exception {
+  grid-column: 1 / -1;
+
+  min-height: 120px;
+
+  padding: 22px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  gap: 8px;
   background: #fffbeb;
   border-left: 4px solid #f59e0b;
 }
